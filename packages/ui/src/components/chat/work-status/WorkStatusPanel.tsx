@@ -35,9 +35,9 @@ export const WorkStatusPanel: React.FC<Props> = ({ sessionId, directory, visible
   const panelTransitionMs = useLayoutAnimationMs();
   const setScrollTop = useUIStore((state) => state.setWorkStatusScrollTop);
   const setOverlayOpen = useUIStore((state) => state.setWorkStatusOverlayOpen);
-  const sectionLayout = useWorkStatusSectionLayout();
-  const { allSectionsHidden } = sectionLayout;
   const [sectionsDialogOpen, setSectionsDialogOpen] = React.useState(false);
+  const sectionLayout = useWorkStatusSectionLayout(sessionId, directory, visible, sectionsDialogOpen);
+  const { allSectionsHidden } = sectionLayout;
   useLoadSessionTodos(
     sessionId,
     directory,
@@ -206,7 +206,7 @@ export const WorkStatusPanel: React.FC<Props> = ({ sessionId, directory, visible
       </div>
       </DockedPanelSurfaceContext.Provider>
 
-      <WorkStatusSectionsDialog open={sectionsDialogOpen} onOpenChange={setSectionsDialogOpen} />
+      <WorkStatusSectionsDialog open={sectionsDialogOpen} onOpenChange={setSectionsDialogOpen} pluginTasksAvailable={sectionLayout.pluginTasks.kind === 'ready'} />
     </aside>
   );
 };

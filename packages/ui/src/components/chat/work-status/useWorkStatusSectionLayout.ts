@@ -1,8 +1,11 @@
 import React from 'react';
 
 import { useUIStore } from '@/stores/useUIStore';
+import { selectSessionTodosOn, useSessionTodosStore } from '@/stores/useSessionTodosStore';
+import { useSessionTodos, type SessionTodosState } from '@/lib/opencode/todos';
 import {
   areAllWorkStatusSectionsHidden,
+  isWorkStatusSectionVisible,
   resolveWorkStatusSectionOrder,
   type WorkStatusPanelSectionId,
 } from './sections';
@@ -22,13 +25,17 @@ export type WorkStatusSectionLayout = {
   sectionOrder: WorkStatusPanelSectionId[];
   hiddenSections: readonly string[];
   allSectionsHidden: boolean;
+  pluginTasks: SessionTodosState;
 };
 
-export const useWorkStatusSectionLayout = (): WorkStatusSectionLayout => {
+export const useWorkStatusSectionLayout = (sessionId: string | null, directory: string | null, visible: boolean, sectionsDialogOpen: boolean): WorkStatusSectionLayout => {
   const { hidden } = useWorkStatusHiddenSections();
   const storedOrder = useUIStore((state) => state.workStatusSectionOrder);
   const extensionSections = useWorkStatusExtensionSections();
-  const unavailableSections = useUnavailableWorkStatusSections();
+  const nativeTasks = useSessionTodosStore(selectSessionTodosOn(sessionId));
+  const loadTasks = sectionsDialogOpen || (visible && isWorkStatusSectionVisible(hidden, 'tasks'));
+  const pluginTasks = useSessionTodos(loadTasks && !nativeTasks ? sessionId : null, directory);
+  const unavailableSections = useUnavailableWorkStatusSections(pluginTasks.kind === 'ready');
   const sectionOrder = React.useMemo(
     () => resolveWorkStatusSectionOrder(storedOrder, extensionSections.ids, unavailableSections),
     [extensionSections.ids, storedOrder, unavailableSections],
@@ -37,6 +44,7 @@ export const useWorkStatusSectionLayout = (): WorkStatusSectionLayout => {
     extensionSections,
     sectionOrder,
     hiddenSections: hidden,
+    pluginTasks,
     allSectionsHidden: areAllWorkStatusSectionsHidden(hidden, extensionSections.ids, unavailableSections),
   };
 };

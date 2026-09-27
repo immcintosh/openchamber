@@ -10,6 +10,7 @@ import { useReportWorkStatusPresence } from './presenceContext';
 
 type Props = {
   sessionId: string | null;
+  pluginTodos?: readonly SessionTodo[];
 };
 
 const STATUS_RANK = {
@@ -37,9 +38,10 @@ const TaskRow: React.FC<{ todo: SessionTodo }> = ({ todo }) => {
   );
 };
 
-export const WorkStatusTasksSection: React.FC<Props> = ({ sessionId }) => {
+export const WorkStatusTasksSection: React.FC<Props> = ({ sessionId, pluginTodos }) => {
   const { t } = useI18n();
-  const todos = useSessionTodos(sessionId);
+  const nativeTodos = useSessionTodos(sessionId);
+  const todos = pluginTodos ?? nativeTodos;
 
   const visibleTodos = React.useMemo(() => todos
     .map((todo, index) => ({ todo, index }))

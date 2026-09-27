@@ -30,7 +30,7 @@ export const WorkStatusSectionList: React.FC<{
     usage: <WorkStatusUsageSection visible={visible} />,
     telemetry: <WorkStatusTelemetrySection sessionId={sessionId} directory={directory} />,
     subagents: <WorkStatusSubagentsSection sessionId={sessionId} directory={directory} />,
-    tasks: <WorkStatusTasksSection sessionId={sessionId} />,
+    tasks: <WorkStatusTasksSection sessionId={sessionId} pluginTodos={layout.pluginTasks.kind === 'ready' ? layout.pluginTasks.todos : undefined} />,
     workflows: <WorkStatusWorkflowsSection sessionId={sessionId} directory={directory} />,
     mcp: <WorkStatusMcpSection sessionId={sessionId} directory={directory} />,
     pinned: <WorkStatusPinnedSection sessionId={sessionId} directory={directory} />,

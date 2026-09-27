@@ -1,4 +1,5 @@
 import type { useI18n } from '@/lib/i18n';
+import { ComposerStatusBar } from '../../ComposerStatusBar';
 import type { useComposerSessionScope } from './useComposerSessionScope';
 import type { useComposerSessionLifecycle } from './useComposerSessionLifecycle';
 import type { useComposerSendAvailability } from './useComposerSendAvailability';
@@ -230,6 +231,9 @@ export function renderComposerForm({
             ) : null}
             <div className={cn('chat-input-column relative overflow-visible', isComposerExpanded && 'flex flex-1 min-h-0 flex-col')}>
                 {!mobileCommentActive ? (<>
+                {(isMobile || isVSCode) && !newSessionDraftOpen && !isBtwActive ? (
+                    <ComposerStatusBar sessionId={currentSessionId} directory={currentSessionDirectoryForSync ?? currentDirectory ?? null} />
+                ) : null}
                 <ComposerDraftTargets
                             isVSCode={isVSCode}
                             isMobile={isMobile}

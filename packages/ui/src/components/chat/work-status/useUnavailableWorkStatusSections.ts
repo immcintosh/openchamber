@@ -6,7 +6,7 @@ import { selectSessionTodosOn, useSessionTodosStore } from '@/stores/useSessionT
 import { useSessionUIStore } from '@/sync/session-ui-store';
 import type { WorkStatusSectionId } from './sections';
 
-export const useUnavailableWorkStatusSections = (): readonly WorkStatusSectionId[] => {
+export const useUnavailableWorkStatusSections = (pluginTasksAvailable: boolean): readonly WorkStatusSectionId[] => {
   const workflows = useUIStore(selectWorkflowsShown);
   const isMobile = useUIStore((state) => state.isMobile);
   const sessionId = useSessionUIStore((state) => state.currentSessionId);
@@ -14,6 +14,6 @@ export const useUnavailableWorkStatusSections = (): readonly WorkStatusSectionId
   return React.useMemo(() => [
     ...(isMobile ? ['usage' as const] : []),
     ...(workflows ? [] : ['workflows' as const]),
-    ...(tasks ? [] : ['tasks' as const]),
-  ], [isMobile, tasks, workflows]);
+    ...(tasks || pluginTasksAvailable ? [] : ['tasks' as const]),
+  ], [isMobile, pluginTasksAvailable, tasks, workflows]);
 };

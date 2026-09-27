@@ -24,7 +24,7 @@ export const MobileStatusPane: React.FC<{
   const { t } = useI18n();
   const sessionId = useSessionUIStore((state) => state.currentSessionId);
   const directory = useEffectiveDirectory() ?? null;
-  const layout = useWorkStatusSectionLayout();
+  const layout = useWorkStatusSectionLayout(sessionId, directory, visible, sectionsDialogOpen);
   useLoadSessionTodos(
     sessionId,
     directory,
@@ -74,7 +74,7 @@ export const MobileStatusPane: React.FC<{
         </div>
       ) : null}
 
-      <WorkStatusSectionsDialog open={sectionsDialogOpen} onOpenChange={onSectionsDialogOpenChange} />
+      <WorkStatusSectionsDialog open={sectionsDialogOpen} onOpenChange={onSectionsDialogOpenChange} pluginTasksAvailable={layout.pluginTasks.kind === 'ready'} />
     </div>
   );
 };
