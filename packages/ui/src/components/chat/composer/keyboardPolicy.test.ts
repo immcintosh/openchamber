@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import {
+    isSendNowEnter,
     restoreDeferredEnterModifiers,
     shouldPreserveDeferredEnterShift,
     shouldSubmitEnter,
@@ -86,6 +87,24 @@ describe('Enter key policy', () => {
     for (const [name, overrides, expected] of enterPolicyCases) {
         test(name, () => {
         expect(shouldSubmitEnter(policy(overrides))).toBe(expected);
+        });
+    }
+});
+
+const sendNowCases: Array<[string, Partial<EnterKeyPolicyInput>, boolean]> = [
+        ['plain Enter is never send-now', {}, false],
+        ['default desktop Ctrl+Enter is send-now', { ctrlKey: true }, true],
+        ['Enter-to-send desktop Cmd+Enter is send-now', { enterToSendConfigured: true, enterToSend: true, metaKey: true }, true],
+        ['Ctrl+Enter-to-send desktop Ctrl+Enter is an ordinary send', { enterToSendConfigured: true, enterToSend: false, ctrlKey: true }, false],
+        ['Ctrl+Enter-to-send desktop Cmd+Enter is an ordinary send', { enterToSendConfigured: true, enterToSend: false, metaKey: true }, false],
+        ['expanded composer Ctrl+Enter is an ordinary send', { isDesktopExpanded: true, ctrlKey: true }, false],
+        ['mobile Ctrl+Enter is an ordinary send', { isMobile: true, ctrlKey: true }, false],
+];
+
+describe('send-now Enter', () => {
+    for (const [name, overrides, expected] of sendNowCases) {
+        test(name, () => {
+            expect(isSendNowEnter(policy(overrides))).toBe(expected);
         });
     }
 });

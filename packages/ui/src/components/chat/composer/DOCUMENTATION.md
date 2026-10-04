@@ -2586,6 +2586,12 @@ Ctrl/Cmd+Enter" inserts a newline. Shift+Enter and Alt/Option+Enter always inser
 a newline, and Ctrl/Cmd+Enter always sends. Ctrl/Cmd+Alt/Option+Enter keeps
 the Ctrl/Cmd+Enter send behavior.
 
+While a turn is running, the send key follows the follow-up behavior (Queue
+or Steer). Ctrl/Cmd+Enter is a "send now" override that skips it only where
+plain Enter is the send key; on mobile, in the expanded composer, and with
+"Send with Ctrl/Cmd+Enter" it is the send key and follows the behavior like
+any other send (`isSendNowEnter`).
+
 While a turn is running and the composer has content, Ctrl/Cmd+Shift+Enter
 steers when the follow-up setting is queue, and queues when it is steer.
 Otherwise, the shortcut follows the Enter rules above.

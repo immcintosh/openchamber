@@ -14,7 +14,7 @@ import type { useComposerDraftText } from './useComposerDraftText';
 import type { useComposerDraftHistory } from './useComposerDraftHistory';
 import type { useComposerAutocompleteState } from './useComposerAutocompleteState';
 import { useUIStore } from '@/stores/useUIStore';
-import { shouldSubmitEnter } from '../../composer/keyboardPolicy';
+import { isSendNowEnter, shouldSubmitEnter } from '../../composer/keyboardPolicy';
 import { getDropdownNavigationKey } from '@/components/ui/dropdown-navigation';
 import { isIMECompositionEvent } from '@/lib/ime';
 import { eventMatchesShortcut, getEffectiveShortcutCombo, normalizeCombo } from '@/lib/shortcuts';
@@ -230,7 +230,7 @@ export function createComposerKeyHandler({
             }
             return;
         }
-        if (e.key === 'Enter' && shouldSubmitEnter({
+        const enterPolicy = {
             isMobile,
             isDesktopExpanded,
             enterToSend,
@@ -240,21 +240,23 @@ export function createComposerKeyHandler({
             ctrlKey: e.ctrlKey,
             metaKey: e.metaKey,
             altKey: e.altKey,
-        })) {
+        };
+        if (e.key === 'Enter' && shouldSubmitEnter(enterPolicy)) {
             e.preventDefault();
             if (pendingFirstSend) return;
 
 
             const canQueue = !isBtwActive && !isPageWaiting && inputMode === 'normal' && getCurrentInputSnapshot().hasContent && currentSessionId && (currentSessionPhase !== 'idle' || autoReviewRunning);
 
+            const sendNow = isSendNowEnter(enterPolicy);
             if (followUpBehavior === 'queue') {
-                if (isCtrlEnter || !canQueue) {
+                if (sendNow || !canQueue) {
                     handleSubmit();
                 } else {
                     void handleQueueMessage();
                 }
             } else {
-                if (isCtrlEnter || !canQueue) {
+                if (sendNow || !canQueue) {
                     handleSubmit();
                 } else {
                     handleSubmit({ delivery: 'steer' });

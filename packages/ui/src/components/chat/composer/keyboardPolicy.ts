@@ -23,6 +23,19 @@ export const shouldSubmitEnter = (input: EnterKeyPolicyInput): boolean => {
     return isCtrlEnter || sendsWithEnter;
 };
 
+/**
+ * Whether a submitting Enter is the "send now" override that skips the
+ * follow-up behavior. Ctrl/Cmd+Enter is that override only where plain Enter
+ * sends; where Ctrl/Cmd+Enter is the send key itself it is an ordinary send.
+ */
+export const isSendNowEnter = (input: EnterKeyPolicyInput): boolean => {
+    if (!input.ctrlKey && !input.metaKey) return false;
+    const ctrlIsSendKey = input.isMobile
+        || input.isDesktopExpanded
+        || (input.enterToSendConfigured && !input.enterToSend);
+    return !ctrlIsSendKey;
+};
+
 export interface EnterModifierState {
     shiftKey: boolean;
     ctrlKey: boolean;
