@@ -31,6 +31,7 @@ type Props = {
   leadMaskClassName?: string;
   leadIcon?: React.ReactNode;
   statusDot: React.ReactNode;
+  statusAfterTime?: boolean;
   pinnedMarker: React.ReactNode;
   timeSlot: React.ReactNode;
   directoryIndicator: React.ReactNode;
@@ -108,6 +109,7 @@ export const SessionTimelineRowBody: React.FC<Props> = ({
   leadMaskClassName,
   leadIcon: leadIconOverride = null,
   statusDot,
+  statusAfterTime = false,
   pinnedMarker,
   timeSlot,
   directoryIndicator,
@@ -132,8 +134,9 @@ export const SessionTimelineRowBody: React.FC<Props> = ({
     {compact ? badges : null}
     {directoryIndicator}
     {pinnedMarker}
-    {statusDot}
+    {statusAfterTime ? null : statusDot}
     {timeSlot ? <span className="typography-micro leading-none text-muted-foreground tabular-nums">{timeSlot}</span> : null}
+    {statusAfterTime ? statusDot : null}
   </span>;
   const spaceIcon = spaceMark
     ? <Icon name="instance" className="h-3 w-3 flex-shrink-0 text-muted-foreground" aria-hidden={false} role="img" aria-label={spaceMark} />

@@ -41,7 +41,7 @@ const renderRow = (compact: boolean, withProject = false, overrides: Partial<Rea
   title={title}
   titleClassName=""
   branchLabel={null}
-  statusDot={null}
+  statusDot={<span data-status-marker>Running</span>}
   pinnedMarker={null}
   timeSlot="1m"
   directoryIndicator={null}
@@ -224,6 +224,14 @@ test('the phone omits an empty line but keeps metadata and its expansion control
 // A truncated title in an LTR box clips an RTL title's beginning, because its
 // first word sits at the right edge. dir=auto lets the title own its direction.
 for (const [compact, withProject] of [[true, false], [false, false], [false, true]] as const) {
+  for (const statusAfterTime of [true, false]) {
+    test(`activity placement follows the row preference (compact: ${compact}, project: ${withProject}, after time: ${statusAfterTime})`, async () => {
+      await act(async () => renderRow(compact, withProject, { statusAfterTime }));
+      const marker = document.querySelector('[data-status-marker]');
+      expect(marker).not.toBeNull();
+      expect(statusAfterTime ? marker?.previousElementSibling?.textContent : marker?.nextElementSibling?.textContent).toBe('1m');
+    });
+  }
   test(`the title resolves its own direction (compact: ${compact}, project: ${withProject})`, async () => {
     await act(async () => renderRow(compact, withProject));
     // The innermost box holding the title is the one that truncates it.
