@@ -2586,6 +2586,10 @@ Ctrl/Cmd+Enter" inserts a newline. Shift+Enter and Alt/Option+Enter always inser
 a newline, and Ctrl/Cmd+Enter always sends. Ctrl/Cmd+Alt/Option+Enter keeps
 the Ctrl/Cmd+Enter send behavior.
 
+While a turn is running and the composer has content, Ctrl/Cmd+Shift+Enter
+steers when the follow-up setting is queue, and queues when it is steer.
+Otherwise, the shortcut follows the Enter rules above.
+
 Shift+Enter at the end of a numbered item continues the list: the next line
 carries the following number with the same indentation and delimiter (`1.` →
 `2.`, `1)` → `2)`). On an item with no text the key ends the list instead: the
