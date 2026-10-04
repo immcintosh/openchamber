@@ -19,10 +19,14 @@ interface SidebarProps {
     className?: string;
     topBar?: React.ReactNode;
     peek?: SidebarPeek;
+    /** Layout side, mirrored with the interface in RTL. */
+    side?: 'left' | 'right';
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ isOpen, isMobile, children, className, topBar, peek }) => {
+export const Sidebar: React.FC<SidebarProps> = ({ isOpen, isMobile, children, className, topBar, peek, side = 'left' }) => {
     const { t, direction } = useI18n();
+    const onRight = side === 'right';
+    const physicallyOnRight = onRight !== (direction === 'rtl');
     const sidebarWidth = useUIStore((state) => state.sidebarWidth);
     const setSidebarWidth = useUIStore((state) => state.setSidebarWidth);
     const [isResizing, setIsResizing] = React.useState(false);
@@ -155,7 +159,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, isMobile, children, cl
             return;
         }
 
-        const delta = (event.clientX - startXRef.current) * (direction === 'rtl' ? -1 : 1);
+        const delta = (event.clientX - startXRef.current) * (physicallyOnRight ? -1 : 1);
         const nextWidth = clampSidebarWidth(startWidthRef.current + delta);
         if (resizingWidthRef.current === nextWidth) {
             return;
@@ -214,14 +218,21 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, isMobile, children, cl
         >
             {isOpen && (
                 <div
-                    className="pointer-events-none absolute inset-0 z-30 shadow-[inset_-0.5px_0_0_0_var(--oc-edge-strong)] rtl:shadow-[inset_0.5px_0_0_0_var(--oc-edge-strong)]"
+                    className={cn(
+                        'pointer-events-none absolute inset-0 z-30',
+                        physicallyOnRight
+                            ? 'shadow-[inset_0.5px_0_0_0_var(--oc-edge-strong)]'
+                            : 'shadow-[inset_-0.5px_0_0_0_var(--oc-edge-strong)]',
+                    )}
                     aria-hidden="true"
                 />
             )}
             {isOpen && (
                 <div
                     className={cn(
-                        'absolute inset-e-0 top-0 z-20 h-full w-[3px] cursor-col-resize hover:bg-[var(--interactive-border)]/80 transition-colors',
+                        'absolute top-0 z-20 h-full w-[3px] cursor-col-resize',
+                        onRight ? 'inset-s-0' : 'inset-e-0',
+                        'hover:bg-[var(--interactive-border)]/80 transition-colors',
                         isResizing && 'bg-[var(--interactive-border)]'
                     )}
                     onPointerDown={handlePointerDown}
@@ -231,7 +242,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, isMobile, children, cl
                     onLostPointerCapture={handlePointerEnd}
                     role="separator"
                     aria-orientation="vertical"
-                    aria-label={t('sidebar.resize.leftPanelAria')}
+                    aria-label={onRight ? t('sidebar.resize.rightPanelAria') : t('sidebar.resize.leftPanelAria')}
                 />
             )}
             <aside
@@ -240,7 +251,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, isMobile, children, cl
                 className={cn(
                     'flex h-full shrink-0 flex-col',
                     peeking
-                        ? 'absolute inset-s-0 top-0 z-[25] bg-sidebar shadow-xl'
+                        ? cn('absolute z-[25] bg-sidebar shadow-xl', onRight ? 'inset-e-0 bottom-0 top-[var(--oc-header-height,3rem)] h-auto' : 'inset-s-0 top-0')
                         : 'relative z-10 transition-opacity ease-out motion-reduce:transition-none',
                     isResizing && 'pointer-events-none',
                     !isOpen && !peeking && 'pointer-events-none select-none opacity-0'
@@ -252,7 +263,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, isMobile, children, cl
                     contentVisibility: contentSkipped && !peeking ? 'hidden' : undefined,
                     animation: peekAnimation,
                     // SAFETY: a CSS custom property, which `CSSProperties` has no key for.
-                    ['--oc-peek-offset' as string]: direction === 'rtl' ? '100%' : '-100%',
+                    ['--oc-peek-offset' as string]: physicallyOnRight ? '100%' : '-100%',
                 }}
                 inert={(!isOpen && !peeking) || undefined}
                 onPointerEnter={peeking ? peek?.overlayHandlers.onPointerEnter : undefined}

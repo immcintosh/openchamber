@@ -71,6 +71,7 @@ export const createPreferenceActions: UIStoreSlice<
   | 'setEnterToSendConfigured'
   | 'setMobileReturnKeySends'
   | 'setChatWidth'
+  | 'setSidebarPosition'
   | 'setCodeBlockLineWrap'
   | 'setTableCellWrap'
   | 'setSelectionApprovalText'
@@ -376,6 +377,9 @@ export const createPreferenceActions: UIStoreSlice<
 
   setChatWidth: (value) => {
     set({ chatWidth: value });
+  },
+  setSidebarPosition: (value) => {
+    set({ sidebarPosition: value === 'right' ? 'right' : 'left' });
   },
 
   setCodeBlockLineWrap: (value) => {

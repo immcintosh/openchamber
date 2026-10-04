@@ -131,6 +131,7 @@ const VisualSectionContent: React.FC = () => {
     return <OpenChamberVisualSettings visibleSettings={[
         'theme',
         'windowControlsPosition',
+        'sidebarPosition',
         'pwaInstallName',
         'pwaOrientation',
         'mobileKeyboardMode',

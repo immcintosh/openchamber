@@ -480,6 +480,13 @@
       "scope": "profile",
       "perSurface": true
     },
+    "sidebarPosition": {
+      "scope": "profile",
+      "surfaces": [
+        "web",
+        "desktop"
+      ]
+    },
     "showSplitAssistantMessageActions": {
       "scope": "profile"
     },

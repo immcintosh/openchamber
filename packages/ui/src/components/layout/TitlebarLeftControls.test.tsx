@@ -15,6 +15,7 @@ const descriptors = new Map<string, PropertyDescriptor | undefined>();
 const OVERLAY_SELECTOR = 'div.app-region-no-drag.absolute.inset-s-0.top-0';
 
 beforeEach(() => {
+  useUIStore.getState().setSidebarPosition('left');
   browser = new Window({ url: 'http://localhost' });
   for (const [key, value] of Object.entries({
     window: browser,
@@ -61,6 +62,16 @@ async function renderControls() {
 }
 
 describe('TitlebarLeftControls', () => {
+  test('keeps icon controls over the header when the sidebar is on the right', async () => {
+    useUIStore.getState().setSidebarPosition('right');
+    useUIStore.getState().setSidebarOpen(true);
+    await renderControls();
+
+    const overlay = document.querySelector<HTMLElement>(OVERLAY_SELECTOR);
+    expect(overlay?.style.maxWidth).toBe('');
+    expect(document.querySelector('button.w-auto')).toBeNull();
+    expect(document.querySelector('[data-sidebar-toggle]')?.getAttribute('aria-pressed')).toBe('true');
+  });
   test('caps the overlay to the sidebar width when the sidebar is open', async () => {
     useUIStore.getState().setSidebarOpen(true);
     await renderControls();

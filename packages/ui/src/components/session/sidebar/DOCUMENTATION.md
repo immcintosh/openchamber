@@ -159,6 +159,14 @@ global poller (initial load, ten-minute snapshot, head check after a stream
 gap), with bounded startup recovery.
 `useSessionListSync` must not create a second global polling lifecycle.
 
+In `MainLayout` (desktop and web, not VS Code or the mobile shell) the
+Appearance setting `sidebarPosition` puts the sidebar on the window's left
+(default) or right edge. On the right, the sidebar's border and resize handle
+face the chat, the titlebar controls overlay stays top-left over the header
+(which then always reserves its footprint), and the sidebar's top strip owns
+the window's top-right corner: the in-window controls on frameless chrome, or
+the browser's window-controls-overlay inset.
+
 The global sessions cache is the complete source for active and archived
 coverage. Raw active and archived IDs suppress directory fallback copies, even
 when archive display filtering leaves the archived record out. Initialized

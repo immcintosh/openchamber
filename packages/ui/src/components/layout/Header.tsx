@@ -81,6 +81,9 @@ export const Header: React.FC = () => {
   const { t, direction } = useI18n();
   const isSidebarOpen = useUIStore((state) => state.isSidebarOpen);
   const layoutAnimationMs = useLayoutAnimationMs();
+  const sidebarOnRight = useUIStore((state) => state.sidebarPosition === 'right');
+  const titlebarControlsOverHeader = !isSidebarOpen || sidebarOnRight;
+  const headerOwnsWindowEndEdge = !isSidebarOpen || !sidebarOnRight;
   const sessionTabsEnabled = useUIStore((state) => state.sessionTabsEnabled);
 
   const isNewSessionDraftOpen = useSessionUIStore((state) => Boolean(state.newSessionDraft?.open));
@@ -555,7 +558,7 @@ export const Header: React.FC = () => {
   const isRtl = direction === 'rtl';
   const titlebarStartInset = isRtl ? titlebarRightInset : titlebarLeftInset;
   const titlebarEndInset = isRtl ? titlebarLeftInset : titlebarRightInset;
-  const endEdgeOwnedByInWindowControls = usesFramelessChrome && windowControlsSide !== getInlineStartSide(direction);
+  const endEdgeOwnedByInWindowControls = headerOwnsWindowEndEdge && usesFramelessChrome && windowControlsSide !== getInlineStartSide(direction);
 
   useEffect(() => {
     if (typeof document === 'undefined') {
@@ -565,10 +568,10 @@ export const Header: React.FC = () => {
     document.documentElement.style.setProperty('--oc-titlebar-end-inset', titlebarEndInset);
   }, [titlebarEndInset, titlebarStartInset]);
 
-  const headerInsetSpacerWidth = isSidebarOpen ? '0.75rem' : 'var(--oc-titlebar-start-inset, 0.75rem)';
-  const headerControlsSpacerWidth = isSidebarOpen
-    ? '0px'
-    : 'calc(var(--oc-titlebar-controls-width, 5.5rem) + 0.5rem)';
+  const headerInsetSpacerWidth = titlebarControlsOverHeader ? 'var(--oc-titlebar-start-inset, 0.75rem)' : '0.75rem';
+  const headerControlsSpacerWidth = titlebarControlsOverHeader
+    ? 'calc(var(--oc-titlebar-controls-width, 5.5rem) + 0.5rem)'
+    : '0px';
 
   useEffect(() => {
     if (!isDesktopApp || !isMacPlatform) {
@@ -635,11 +638,11 @@ export const Header: React.FC = () => {
     }
 
     const style: React.CSSProperties = { minHeight: height, height };
-    if (!endEdgeOwnedByInWindowControls && (!sizesItsOwnHeader || isRtl)) {
+    if (headerOwnsWindowEndEdge && !endEdgeOwnedByInWindowControls && (!sizesItsOwnHeader || isRtl)) {
       style.paddingInlineEnd = titlebarEndInset;
     }
     return style;
-  }, [endEdgeOwnedByInWindowControls, isDesktopApp, isMacPlatform, isRtl, isVSCode, titlebarEndInset, titlebarMinHeight, usesFramelessChrome]);
+  }, [endEdgeOwnedByInWindowControls, headerOwnsWindowEndEdge, isDesktopApp, isMacPlatform, isRtl, isVSCode, titlebarEndInset, titlebarMinHeight, usesFramelessChrome]);
 
   const publishedHeaderHeightRef = React.useRef<number | null>(null);
   const publishHeaderHeight = React.useCallback((height: number | undefined) => {

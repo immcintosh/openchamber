@@ -1,7 +1,8 @@
 import React from 'react';
 import { ThemeAppearancePicker } from './ThemeAppearancePicker';
 
-import { DEFAULT_EDITOR_FONT_SIZE, useUIStore } from '@/stores/useUIStore';
+import { DEFAULT_EDITOR_FONT_SIZE, useUIStore, type SidebarPosition } from '@/stores/useUIStore';
+import { SidebarPositionPicker } from './SidebarPositionPicker';
 import { useSessionDisplayStore } from '@/stores/useSessionDisplayStore';
 import { Button } from '@/components/ui/button';
 import { NumberInput } from '@/components/ui/number-input';
@@ -131,7 +132,7 @@ const WEEK_START_OPTIONS: Option<'auto' | 'monday' | 'sunday'>[] = [
     },
 ];
 
-type VisibleSetting = 'theme' | 'windowControlsPosition' | 'pwaInstallName' | 'pwaOrientation' | 'mobileKeyboardMode' | 'timeFormat' | 'weekStart' | 'fontSize' | 'terminalFontSize' | 'editorFontSize' | 'spacing' | 'scrollbars' | 'inputBarOffset' | 'animatedActivityIndicators';
+type VisibleSetting = 'theme' | 'windowControlsPosition' | 'pwaInstallName' | 'pwaOrientation' | 'mobileKeyboardMode' | 'timeFormat' | 'weekStart' | 'fontSize' | 'terminalFontSize' | 'editorFontSize' | 'spacing' | 'scrollbars' | 'inputBarOffset' | 'animatedActivityIndicators' | 'sidebarPosition';
 
 const UI_FONT_WEIGHT_LABEL_KEYS = {
     regular: 'settings.openchamber.visual.option.uiFontWeight.regular',
@@ -193,6 +194,12 @@ export const OpenChamberVisualSettings: React.FC<OpenChamberVisualSettingsProps>
     const setAlwaysShowScrollbars = useUIStore(state => state.setAlwaysShowScrollbars);
     const showWindowControlsPosition = usesFramelessElectronChrome();
     const desktopWindowControlsPosition = useUIStore((state) => state.desktopWindowControlsPosition);
+    const sidebarPosition = useUIStore((state) => state.sidebarPosition);
+    const setSidebarPosition = useUIStore((state) => state.setSidebarPosition);
+    const handleSidebarPositionChange = (position: SidebarPosition) => {
+        setSidebarPosition(position);
+        void updateDesktopSettings({ sidebarPosition: position });
+    };
     const setDesktopWindowControlsPosition = useUIStore((state) => state.setDesktopWindowControlsPosition);
     const desktopWindowControlsStyle = useUIStore((state) => state.desktopWindowControlsStyle);
     const setDesktopWindowControlsStyle = useUIStore((state) => state.setDesktopWindowControlsStyle);
@@ -760,6 +767,16 @@ export const OpenChamberVisualSettings: React.FC<OpenChamberVisualSettingsProps>
                             info={t('settings.openchamber.visual.field.animatedActivityIndicatorsInfo')}
                             settingsItem="appearance.animated-activity-indicators"
                         />
+                    </SettingsSection>
+                )}
+
+                {shouldShow('sidebarPosition') && !isMobile && !isVSCode && (
+                    <SettingsSection
+                        title={t('settings.openchamber.visual.section.sidebarPosition')}
+                        info={t('settings.openchamber.visual.field.sidebarPositionDescription')}
+                        settingsItem="appearance.sidebar-position"
+                    >
+                        <SidebarPositionPicker value={sidebarPosition} onChange={handleSidebarPositionChange} />
                     </SettingsSection>
                 )}
 

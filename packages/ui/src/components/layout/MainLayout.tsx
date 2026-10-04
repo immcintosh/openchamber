@@ -76,28 +76,31 @@ const OnDemand: React.FC<{
     return Component ? <Component /> : null;
 };
 
-const LeftSidebar = React.memo<{ isMobile: boolean }>(({ isMobile }) => {
+const SessionSidebarColumn = React.memo<{ isMobile: boolean }>(({ isMobile }) => {
     const isSidebarOpen = useUIStore((state) => state.isSidebarOpen);
-    const peek = useSidebarPeek({ enabled: !isSidebarOpen && !isMobile, layoutAnimationMs: useLayoutAnimationMs() });
+    const sidebarPosition = useUIStore((state) => state.sidebarPosition);
+    const peek = useSidebarPeek({ enabled: !isSidebarOpen && !isMobile, layoutAnimationMs: useLayoutAnimationMs(), side: sidebarPosition });
     const [listControlsSlot, setListControlsSlot] = React.useState<HTMLDivElement | null>(null);
     return (
         <Sidebar
             isOpen={isSidebarOpen}
             isMobile={isMobile}
             className="border-border"
-            topBar={<SidebarTopBar actionsSlotRef={setListControlsSlot} />}
+            side={sidebarPosition}
+            topBar={<SidebarTopBar side={sidebarPosition} isOpen={isSidebarOpen} actionsSlotRef={setListControlsSlot} />}
             peek={peek}
         >
             <SessionSidebar isVisible={isSidebarOpen || peek.state !== false} listControlsSlot={listControlsSlot} />
         </Sidebar>
     );
 });
-LeftSidebar.displayName = 'LeftSidebar';
+SessionSidebarColumn.displayName = 'SessionSidebarColumn';
 
 export const MainLayout: React.FC = () => {
     useSessionListSync({ isVSCode: false });
     usePaletteShortcuts();
     useTerminalSessionKeepalive();
+    const sidebarOnRight = useUIStore((state) => state.sidebarPosition === 'right');
     const isolatedSpacesEnabled = useUIStore((state) => state.isolatedSpacesEnabled);
     const setIsMobile = useUIStore((state) => state.setIsMobile);
     const isSettingsDialogOpen = useUIStore((state) => state.isSettingsDialogOpen);
@@ -189,8 +192,8 @@ export const MainLayout: React.FC = () => {
                 ) : null}
 
                 <TitlebarLeftControls />
-                <div className="flex flex-1 overflow-hidden" data-page-scroll-lock="true">
-                    <LeftSidebar isMobile={isMobile} />
+                <div className={cn('flex flex-1 overflow-hidden', sidebarOnRight && 'flex-row-reverse')} data-page-scroll-lock="true">
+                    <SessionSidebarColumn isMobile={isMobile} />
                     <div className="relative flex flex-1 min-w-0 flex-col overflow-hidden bg-background" data-page-scroll-lock="true">
                         <Header />
                         <div className="relative flex flex-1 min-h-0 overflow-hidden bg-background" data-page-scroll-lock="true">

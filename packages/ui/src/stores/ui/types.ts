@@ -41,6 +41,7 @@ export type LargeTextPasteBehavior = 'ask' | 'attach' | 'inline' | 'inline-doubl
 export type DocumentAttachBehavior = 'ask' | 'save' | 'convert';
 
 export type ChatWidth = 'default' | 'wider';
+export type SidebarPosition = 'left' | 'right';
 
 export type SessionGoalChecker = 'classifier' | 'small-model';
 
@@ -331,6 +332,7 @@ export interface UIStore {
   enterToSendConfigured: boolean;
   mobileReturnKeySends: boolean;
   chatWidth: ChatWidth;
+  sidebarPosition: SidebarPosition;
   codeBlockLineWrap: boolean;
   tableCellWrap: boolean;
   copyMessagesAsPlainText: boolean;
@@ -612,6 +614,7 @@ export interface UIStore {
   setMobileReturnKeySends: (value: boolean) => void;
   setEnterToSendConfigured: (value: boolean) => void;
   setChatWidth: (value: ChatWidth) => void;
+  setSidebarPosition: (value: SidebarPosition) => void;
   setCodeBlockLineWrap: (value: boolean) => void;
   setTableCellWrap: (value: boolean) => void;
   setCopyMessagesAsPlainText: (value: boolean) => void;

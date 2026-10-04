@@ -25,9 +25,10 @@ const POPUP_SELECTOR = '[role="menu"], [role="dialog"], [role="alertdialog"], [r
 
 const isPortalledPopup = (element: Element): boolean => !document.getElementById('root')?.contains(element);
 
-const isOnStartEdge = (event: PointerEvent): boolean => {
-  const fromStart = isRightToLeft(document.documentElement) ? window.innerWidth - event.clientX : event.clientX;
-  if (fromStart > PEEK_EDGE_PX) return false;
+const isOnSidebarEdge = (event: PointerEvent, side: 'left' | 'right'): boolean => {
+  const physicallyOnRight = (side === 'right') !== isRightToLeft(document.documentElement);
+  const fromEdge = physicallyOnRight ? window.innerWidth - event.clientX : event.clientX;
+  if (fromEdge > PEEK_EDGE_PX) return false;
   const headerHeight = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--oc-header-height')) || 48;
   return event.clientY >= headerHeight;
 };
@@ -40,7 +41,7 @@ const isHeldOpen = (overlay: HTMLElement | null): boolean => {
   return Array.from(document.querySelectorAll(POPUP_SELECTOR)).some((element) => isPortalledPopup(element) && element.getClientRects().length > 0);
 };
 
-export const useSidebarPeek = ({ enabled, layoutAnimationMs }: { enabled: boolean; layoutAnimationMs: number }): SidebarPeek => {
+export const useSidebarPeek = ({ enabled, layoutAnimationMs, side = 'left' }: { enabled: boolean; layoutAnimationMs: number; side?: 'left' | 'right' }): SidebarPeek => {
   const [state, setState] = React.useState<SidebarPeekState>(false);
   const animationMs = prefersReducedMotion() ? 0 : layoutAnimationMs;
   const animated = animationMs > 0;
@@ -119,7 +120,7 @@ export const useSidebarPeek = ({ enabled, layoutAnimationMs }: { enabled: boolea
       dwellTimerRef.current = null;
     };
     const handlePointerMove = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse' || event.buttons !== 0 || !isOnStartEdge(event)) {
+      if (event.pointerType !== 'mouse' || event.buttons !== 0 || !isOnSidebarEdge(event, side)) {
         cancelDwell();
         return;
       }
@@ -139,7 +140,7 @@ export const useSidebarPeek = ({ enabled, layoutAnimationMs }: { enabled: boolea
       document.removeEventListener('pointerout', handlePointerOut);
       cancelDwell();
     };
-  }, [enabled, state]);
+  }, [enabled, state, side]);
 
   const overlayHandlers = React.useMemo<SidebarPeek['overlayHandlers']>(() => ({
     onPointerEnter: () => {

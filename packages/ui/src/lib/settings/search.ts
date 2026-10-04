@@ -137,6 +137,15 @@ const SETTINGS_SEARCH_ITEMS: readonly SettingsSearchItem[] = [
     isAvailable: (ctx) => ctx.isVSCode,
   },
   {
+    id: 'appearance.sidebar-position',
+    page: 'appearance',
+    titleKey: 'settings.openchamber.visual.section.sidebarPosition',
+    descriptionKey: 'settings.openchamber.visual.field.sidebarPositionDescription',
+    keywords: ['sidebar', 'session list', 'layout', 'left', 'right', 'swap', 'side', 'chat'],
+    // Only the desktop/web main layout places a session list beside the chat.
+    isAvailable: (ctx) => !ctx.isMobile && !ctx.isVSCode,
+  },
+  {
     id: 'appearance.pwa-install-name',
     page: 'appearance',
     titleKey: 'settings.openchamber.visual.field.installAppName',

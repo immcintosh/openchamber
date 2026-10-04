@@ -18,6 +18,7 @@ const ICON_BUTTON_CLASS =
 export const TitlebarLeftControls: React.FC = () => {
   const { t, locale, direction } = useI18n();
   const toggleSidebar = useUIStore((state) => state.toggleSidebar);
+  const sidebarOnRight = useUIStore((state) => state.sidebarPosition === 'right');
   const isSidebarOpen = useUIStore((state) => state.isSidebarOpen);
   const shortcutOverrides = useUIStore((state) => state.shortcutOverrides);
   const clusterRef = React.useRef<HTMLDivElement | null>(null);
@@ -74,7 +75,7 @@ export const TitlebarLeftControls: React.FC = () => {
       style={{
         height: 'var(--oc-header-height, 3rem)',
         paddingInlineStart: 'var(--oc-titlebar-start-inset, 0.75rem)',
-        maxWidth: isSidebarOpen ? 'var(--oc-left-sidebar-width, 100%)' : undefined,
+        maxWidth: isSidebarOpen && !sidebarOnRight ? 'var(--oc-left-sidebar-width, 100%)' : undefined,
       }}
     >
       <div ref={clusterRef} className="flex min-w-0 items-center gap-2">
@@ -110,7 +111,7 @@ export const TitlebarLeftControls: React.FC = () => {
               aria-pressed={isSidebarOpen}
               className={cn(ICON_BUTTON_CLASS, 'shrink-0', isSidebarOpen && 'text-foreground')}
             >
-              <Icon name="panel-left" className="h-4 w-4" />
+              <Icon name="panel-left" className={cn('h-4 w-4', sidebarOnRight && '-scale-x-100')} />
             </button>
           </TooltipTrigger>
           <TooltipContent>
