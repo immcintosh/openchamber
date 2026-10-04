@@ -196,6 +196,8 @@ export const OpenChamberVisualSettings: React.FC<OpenChamberVisualSettingsProps>
     const desktopWindowControlsPosition = useUIStore((state) => state.desktopWindowControlsPosition);
     const sidebarPosition = useUIStore((state) => state.sidebarPosition);
     const setSidebarPosition = useUIStore((state) => state.setSidebarPosition);
+    const vscodeSidebarPosition = useUIStore((state) => state.vscodeSidebarPosition);
+    const setVSCodeSidebarPosition = useUIStore((state) => state.setVSCodeSidebarPosition);
     const handleSidebarPositionChange = (position: SidebarPosition) => {
         setSidebarPosition(position);
         void updateDesktopSettings({ sidebarPosition: position });
@@ -237,6 +239,10 @@ export const OpenChamberVisualSettings: React.FC<OpenChamberVisualSettingsProps>
     };
 
     const isVSCode = isVSCodeRuntime();
+    const handleVSCodeSidebarPositionChange = (position: SidebarPosition) => {
+        setVSCodeSidebarPosition(position);
+        void updateDesktopSettings({ vscodeSidebarPosition: position });
+    };
     const hasThemeSettings = shouldShow('theme') && !isVSCode;
     const showWindowControlsPositionSetting = shouldShow('windowControlsPosition') && showWindowControlsPosition;
     const hasLocalizationSettings = shouldShow('theme') || shouldShow('timeFormat') || shouldShow('weekStart');
@@ -770,13 +776,16 @@ export const OpenChamberVisualSettings: React.FC<OpenChamberVisualSettingsProps>
                     </SettingsSection>
                 )}
 
-                {shouldShow('sidebarPosition') && !isMobile && !isVSCode && (
+                {shouldShow('sidebarPosition') && (isVSCode || !isMobile) && (
                     <SettingsSection
                         title={t('settings.openchamber.visual.section.sidebarPosition')}
                         info={t('settings.openchamber.visual.field.sidebarPositionDescription')}
                         settingsItem="appearance.sidebar-position"
                     >
-                        <SidebarPositionPicker value={sidebarPosition} onChange={handleSidebarPositionChange} />
+                        <SidebarPositionPicker
+                            value={isVSCode ? vscodeSidebarPosition : sidebarPosition}
+                            onChange={isVSCode ? handleVSCodeSidebarPositionChange : handleSidebarPositionChange}
+                        />
                     </SettingsSection>
                 )}
 

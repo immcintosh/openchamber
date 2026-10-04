@@ -142,8 +142,9 @@ const SETTINGS_SEARCH_ITEMS: readonly SettingsSearchItem[] = [
     titleKey: 'settings.openchamber.visual.section.sidebarPosition',
     descriptionKey: 'settings.openchamber.visual.field.sidebarPositionDescription',
     keywords: ['sidebar', 'session list', 'layout', 'left', 'right', 'swap', 'side', 'chat'],
-    // Only the desktop/web main layout places a session list beside the chat.
-    isAvailable: (ctx) => !ctx.isMobile && !ctx.isVSCode,
+    // The desktop/web main layout and VS Code's wide layout place a session
+    // list beside the chat; VS Code stores its own choice.
+    isAvailable: (ctx) => ctx.isVSCode || !ctx.isMobile,
   },
   {
     id: 'appearance.pwa-install-name',

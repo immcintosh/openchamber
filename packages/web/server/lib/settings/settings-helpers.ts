@@ -172,7 +172,7 @@ type StringSettingsKey =
   | 'terminalShell' | 'openInAppId' | 'globalBehaviorPrompt' | 'responseStylePreset' | 'responseStyleCustomInstructions'
   | 'sttServerUrl' | 'sttModel' | 'sttEndpointPath' | 'sttKeyProvider' | 'sttLocalModel' | 'sttLanguage' | 'sttPrompt' | 'sidebarProjectDisplayMode'
   | 'sidebarViewMode' | 'sidebarListSessionGrouping' | 'sidebarGrouping' | 'sidebarProjectSortOrder'
-  | 'selectionApprovalText' | 'sidebarPosition';
+  | 'selectionApprovalText' | 'sidebarPosition' | 'vscodeSidebarPosition';
 
 type ClearableStringSettingsKey =
   | 'managedRemoteTunnelHostname' | 'managedRemoteTunnelSelectedPresetId' | 'defaultModel' | 'defaultVariant'
@@ -1061,6 +1061,9 @@ export const createSettingsHelpers = (dependencies: SettingsHelpersDependencies)
     }
     if (candidate.sidebarPosition === 'left' || candidate.sidebarPosition === 'right') {
       result.sidebarPosition = candidate.sidebarPosition;
+    }
+    if (candidate.vscodeSidebarPosition === 'left' || candidate.vscodeSidebarPosition === 'right') {
+      result.vscodeSidebarPosition = candidate.vscodeSidebarPosition;
     }
     if (isBoolean(candidate.showSplitAssistantMessageActions)) {
       result.showSplitAssistantMessageActions = candidate.showSplitAssistantMessageActions;

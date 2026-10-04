@@ -92,7 +92,8 @@ export const VSCodeLayout: React.FC = () => {
 
   const [currentView, setCurrentView] = React.useState<VSCodeView>(() => (bootDraftOpen ? 'chat' : 'sessions'));
   const [containerWidth, setContainerWidth] = React.useState<number>(0);
-  const sidebarResize = useVSCodeSidebarResize();
+  const sidebarOnRight = useUIStore((state) => state.vscodeSidebarPosition === 'right');
+  const sidebarResize = useVSCodeSidebarResize(sidebarOnRight);
   const sessionsSidebarOpen = useUIStore((state) => state.isSidebarOpen);
   const toggleSessionsSidebar = useUIStore((state) => state.toggleSidebar);
   const containerRef = React.useRef<HTMLDivElement>(null);
@@ -467,10 +468,10 @@ export const VSCodeLayout: React.FC = () => {
           <VSCodeChatArea active={!runOverviewKey} />
         </div>
       ) : usesExpandedLayout ? (
-        <div className="flex h-full">
+        <div className={cn('flex h-full', sidebarOnRight && 'flex-row-reverse')}>
           {sessionsSidebarOpen ? (
             <div
-              className={cn('relative h-full border-e border-border overflow-hidden flex-shrink-0', sidebarResize.isResizing && 'select-none')}
+              className={cn('relative h-full border-border overflow-hidden flex-shrink-0', sidebarOnRight ? 'border-s' : 'border-e', sidebarResize.isResizing && 'select-none')}
               style={{ width: sidebarResize.width, minWidth: sidebarResize.width, maxWidth: sidebarResize.width }}
             >
               <SessionSidebar
@@ -480,7 +481,8 @@ export const VSCodeLayout: React.FC = () => {
               />
               <div
                 className={cn(
-                  'absolute inset-e-0 top-0 z-20 h-full w-[3px] cursor-col-resize transition-colors hover:bg-[var(--interactive-border)]/80',
+                  'absolute top-0 z-20 h-full w-[3px] cursor-col-resize transition-colors hover:bg-[var(--interactive-border)]/80',
+                  sidebarOnRight ? 'inset-s-0' : 'inset-e-0',
                   sidebarResize.isResizing && 'bg-[var(--interactive-border)]'
                 )}
                 ref={sidebarResize.handleRef}

@@ -395,6 +395,7 @@ export const SETTINGS_REGISTRY = {
   chatWidth: field({ scope: 'profile', perSurface: true, parse: parseChatWidth, ui: uiStore('chatWidth', (v) => useUIStore.getState().setChatWidth(v)) }),
   wideChatLayoutEnabled: field({ scope: 'profile', perSurface: true, parse: parseBoolean }),
   sidebarPosition: field({ scope: 'profile', surfaces: ['web', 'desktop'], parse: parseOneOf(['left', 'right']), ui: uiStore('sidebarPosition', (v) => useUIStore.getState().setSidebarPosition(v)) }),
+  vscodeSidebarPosition: field({ scope: 'profile', surfaces: ['vscode'], parse: parseOneOf(['left', 'right']), ui: uiStore('vscodeSidebarPosition', (v) => useUIStore.getState().setVSCodeSidebarPosition(v)) }),
   showSplitAssistantMessageActions: field({ scope: 'profile', parse: parseBoolean, ui: uiStore('showSplitAssistantMessageActions', (v) => useUIStore.getState().setShowSplitAssistantMessageActions(v)) }),
   showToolFileIcons: field({ scope: 'profile', parse: parseBoolean, ui: uiStore('showToolFileIcons', (v) => useUIStore.getState().setShowToolFileIcons(v)) }),
   showLiveActivityPreview: field({ scope: 'profile', parse: parseBoolean, ui: uiStore('showLiveActivityPreview', (v) => useUIStore.getState().setShowLiveActivityPreview(v)) }),

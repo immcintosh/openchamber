@@ -11,7 +11,7 @@ const clampWidth = (width: number) => Math.min(SESSIONS_SIDEBAR_MAX_WIDTH, Math.
  * the resize handle: when the handle leaves the DOM mid-drag (sidebar hidden or
  * the layout collapsed), the drag ends there and saves its last preview width.
  */
-export function useVSCodeSidebarResize() {
+export function useVSCodeSidebarResize(sidebarOnRight: boolean) {
   const storedWidth = useUIStore((state) => state.sidebarWidth);
   const setStoredWidth = useUIStore((state) => state.setSidebarWidth);
   const [isResizing, setIsResizing] = useState(false);
@@ -63,7 +63,7 @@ export function useVSCodeSidebarResize() {
     if (pointerId.current !== event.pointerId) {
       return;
     }
-    const sign = isRightToLeft(event.currentTarget) ? -1 : 1;
+    const sign = sidebarOnRight !== isRightToLeft(event.currentTarget) ? -1 : 1;
     const delta = (event.clientX - startX.current) * sign;
     const nextWidth = clampWidth(startWidth.current + delta);
     if (latestWidth.current === nextWidth) {
@@ -71,7 +71,7 @@ export function useVSCodeSidebarResize() {
     }
     latestWidth.current = nextWidth;
     setWidthDraft(nextWidth);
-  }, []);
+  }, [sidebarOnRight]);
 
   // Also wired to lostpointercapture, so an interrupted drag cannot stay active.
   const onPointerEnd = useCallback((event: PointerEvent<HTMLDivElement>) => {

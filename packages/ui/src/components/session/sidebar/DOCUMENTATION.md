@@ -167,6 +167,12 @@ face the chat, the titlebar controls overlay stays top-left over the header
 the window's top-right corner: the in-window controls on frameless chrome, or
 the browser's window-controls-overlay inset.
 
+VS Code keeps its own choice, `vscodeSidebarPosition` (VS Code surface only),
+edited by the same Appearance picker there. It applies only to `VSCodeLayout`'s
+wide layout, where the session list and chat sit side by side; the sidebar's
+border and resize handle then face the chat. The narrow drill-down layout and
+editor-tab chat are unaffected.
+
 The global sessions cache is the complete source for active and archived
 coverage. Raw active and archived IDs suppress directory fallback copies, even
 when archive display filtering leaves the archived record out. Initialized

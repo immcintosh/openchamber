@@ -487,6 +487,12 @@
         "desktop"
       ]
     },
+    "vscodeSidebarPosition": {
+      "scope": "profile",
+      "surfaces": [
+        "vscode"
+      ]
+    },
     "showSplitAssistantMessageActions": {
       "scope": "profile"
     },

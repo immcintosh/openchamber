@@ -436,6 +436,7 @@ const uiStorePersistOptions = {
     mobileReturnKeySends: state.mobileReturnKeySends,
     chatWidth: state.chatWidth,
     sidebarPosition: state.sidebarPosition,
+    vscodeSidebarPosition: state.vscodeSidebarPosition,
     codeBlockLineWrap: state.codeBlockLineWrap,
     tableCellWrap: state.tableCellWrap,
     copyMessagesAsPlainText: state.copyMessagesAsPlainText,

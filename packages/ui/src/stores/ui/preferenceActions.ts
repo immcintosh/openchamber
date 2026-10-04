@@ -72,6 +72,7 @@ export const createPreferenceActions: UIStoreSlice<
   | 'setMobileReturnKeySends'
   | 'setChatWidth'
   | 'setSidebarPosition'
+  | 'setVSCodeSidebarPosition'
   | 'setCodeBlockLineWrap'
   | 'setTableCellWrap'
   | 'setSelectionApprovalText'
@@ -380,6 +381,9 @@ export const createPreferenceActions: UIStoreSlice<
   },
   setSidebarPosition: (value) => {
     set({ sidebarPosition: value === 'right' ? 'right' : 'left' });
+  },
+  setVSCodeSidebarPosition: (value) => {
+    set({ vscodeSidebarPosition: value === 'right' ? 'right' : 'left' });
   },
 
   setCodeBlockLineWrap: (value) => {

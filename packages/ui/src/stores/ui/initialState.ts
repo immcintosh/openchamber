@@ -218,6 +218,7 @@ export const createInitialUIState = (): Pick<UIStore,
   | 'mobileReturnKeySends'
   | 'chatWidth'
   | 'sidebarPosition'
+  | 'vscodeSidebarPosition'
   | 'codeBlockLineWrap'
   | 'tableCellWrap'
   | 'copyMessagesAsPlainText'
@@ -459,6 +460,7 @@ export const createInitialUIState = (): Pick<UIStore,
   mobileReturnKeySends: false,
   chatWidth: 'default',
   sidebarPosition: 'left',
+  vscodeSidebarPosition: 'left',
   codeBlockLineWrap: true,
   tableCellWrap: true,
   copyMessagesAsPlainText: true,

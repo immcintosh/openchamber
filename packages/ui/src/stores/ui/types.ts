@@ -333,6 +333,7 @@ export interface UIStore {
   mobileReturnKeySends: boolean;
   chatWidth: ChatWidth;
   sidebarPosition: SidebarPosition;
+  vscodeSidebarPosition: SidebarPosition;
   codeBlockLineWrap: boolean;
   tableCellWrap: boolean;
   copyMessagesAsPlainText: boolean;
@@ -615,6 +616,7 @@ export interface UIStore {
   setEnterToSendConfigured: (value: boolean) => void;
   setChatWidth: (value: ChatWidth) => void;
   setSidebarPosition: (value: SidebarPosition) => void;
+  setVSCodeSidebarPosition: (value: SidebarPosition) => void;
   setCodeBlockLineWrap: (value: boolean) => void;
   setTableCellWrap: (value: boolean) => void;
   setCopyMessagesAsPlainText: (value: boolean) => void;
