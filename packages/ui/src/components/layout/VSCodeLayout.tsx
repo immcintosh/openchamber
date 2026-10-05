@@ -15,6 +15,7 @@ import { buildSessionContextUsage, isSameContextUsage } from '@/stores/utils/tok
 import { ContextUsageDisplay } from '@/components/ui/ContextUsageDisplay';
 import { toContextUsageReading } from '@/components/ui/contextUsageReading';
 import { ArchiveAllDropdown } from '@/components/session/ArchiveAllDropdown';
+import { VSCodeSessionActions } from './VSCodeSessionActions';
 import { SessionSwitcherDropdown } from '@/components/session/SessionSwitcherDropdown';
 import { SessionsTabTitle } from '@/components/session/SessionsTabTitle';
 import { handleSessionRenameKeyDown } from '@/components/session/sessionRenameKeyboard';
@@ -462,6 +463,7 @@ export const VSCodeLayout: React.FC = () => {
           <VSCodeHeader
             title={activeSessionTitle || t('vscodeLayout.title.chat')}
             showWorkStatus
+            showSessionActions
             showContextUsage
             enableSessionSwitcher
           />
@@ -504,6 +506,7 @@ export const VSCodeLayout: React.FC = () => {
               onToggleSessionsSidebar={toggleSessionsSidebar}
               showArchiveToggle
               showWorkStatus
+              showSessionActions
               showContextUsage
               enableSessionSwitcher
             />
@@ -536,6 +539,7 @@ export const VSCodeLayout: React.FC = () => {
               showBack
               onBack={handleBackToSessions}
               showWorkStatus
+              showSessionActions
               showContextUsage
               enableSessionSwitcher
             />
@@ -597,6 +601,7 @@ interface VSCodeHeaderProps {
   onNewSession?: () => void;
   onSettings?: () => void;
   showWorkStatus?: boolean;
+  showSessionActions?: boolean;
   sessionsSidebarOpen?: boolean;
   onToggleSessionsSidebar?: () => void;
   showContextUsage?: boolean;
@@ -606,7 +611,7 @@ interface VSCodeHeaderProps {
 }
 
 
-const VSCodeHeader: React.FC<VSCodeHeaderProps> = ({ title, showBack, onBack, onArchiveAll, showArchiveToggle = Boolean(onArchiveAll), onNewSession, onSettings, showWorkStatus, sessionsSidebarOpen = false, onToggleSessionsSidebar, showContextUsage, enableSessionSwitcher, hidden = false, borderless }) => {
+const VSCodeHeader: React.FC<VSCodeHeaderProps> = ({ title, showBack, onBack, onArchiveAll, showArchiveToggle = Boolean(onArchiveAll), onNewSession, onSettings, showWorkStatus, showSessionActions, sessionsSidebarOpen = false, onToggleSessionsSidebar, showContextUsage, enableSessionSwitcher, hidden = false, borderless }) => {
   const { t } = useI18n();
   const showArchivedSessions = useSessionDisplayStore((state) => state.showArchivedSessions);
   const toggleArchivedSessions = useSessionDisplayStore((state) => state.toggleArchivedSessions);
@@ -837,6 +842,7 @@ const VSCodeHeader: React.FC<VSCodeHeaderProps> = ({ title, showBack, onBack, on
           <Icon name="add" className="h-5 w-5" />
         </button>
       )}
+      {showSessionActions && <VSCodeSessionActions key={currentSessionId} />}
       {showWorkStatus && (
         <button
           type="button"

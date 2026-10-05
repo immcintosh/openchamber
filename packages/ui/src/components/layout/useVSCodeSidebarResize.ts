@@ -11,7 +11,7 @@ const clampWidth = (width: number) => Math.min(SESSIONS_SIDEBAR_MAX_WIDTH, Math.
  * the resize handle: when the handle leaves the DOM mid-drag (sidebar hidden or
  * the layout collapsed), the drag ends there and saves its last preview width.
  */
-export function useVSCodeSidebarResize(sidebarOnRight: boolean) {
+export function useVSCodeSidebarResize(sidebarOnRight = false) {
   const storedWidth = useUIStore((state) => state.sidebarWidth);
   const setStoredWidth = useUIStore((state) => state.setSidebarWidth);
   const [isResizing, setIsResizing] = useState(false);
